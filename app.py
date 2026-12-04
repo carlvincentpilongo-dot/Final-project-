@@ -104,7 +104,7 @@ with tab_calc:
     category = st.selectbox(
         "Choose calculation",
         ["Ohm's Law & Power", "Stress & Strain", "Cylinder Volume & Area",
-         "Fluid Pressure", "Temperature Converter, "Unit Converter"],
+         "Fluid Pressure", "Temperature Converter", "Unit Converter"],
     )
 
     try:
