@@ -208,9 +208,9 @@ with tab_dash:
 with tab_team:
     st.subheader("Group Members")
     members = [
-        ("Member 1 name", "UI/UX & Layout Lead"),
-        ("Member 2 name", "Logic & Core Programmer"),
-        ("Member 3 name", "Data, Deployment & QA Lead"),
+        ("Member 1 name", "Vervie Samuelle L. Bauya"),
+        ("Member 2 name", "Carl Vincent O. Pilongo"),
+        ("Member 3 name", "Jerson Cordova"),
     ]
     for name, role in members:
         st.write(f"**{name}** — {role}")
