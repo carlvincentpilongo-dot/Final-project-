@@ -65,6 +65,19 @@ def convert_temp(value, from_unit):
     return {"°C": c, "°F": c * 9 / 5 + 32, "K": c + 273.15}
 
 
+UNIT_TABLES = {
+    "Length": {"mm": 0.001, "cm": 0.01, "m": 1, "km": 1000,
+               "inch": 0.0254, "ft": 0.3048, "yard": 0.9144, "mile": 1609.344},
+    "Weight": {"g": 0.001, "kg": 1, "lb": 0.45359237, "oz": 0.028349523},
+}
+
+
+def convert_unit(value, from_unit, to_unit, table):
+    if value < 0:
+        raise ValueError("Measurement cannot be negative.")
+    return value * table[from_unit] / table[to_unit]
+
+
 def save_record(category, inputs, result):
     st.session_state.history.append({
         "Time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -91,7 +104,7 @@ with tab_calc:
     category = st.selectbox(
         "Choose calculation",
         ["Ohm's Law & Power", "Stress & Strain", "Cylinder Volume & Area",
-         "Fluid Pressure", "Temperature Converter"],
+         "Fluid Pressure", "Temperature Converter, Unit Converter"],
     )
 
     try:
@@ -134,6 +147,20 @@ with tab_calc:
                 p = fluid_pressure(rho, d)
                 st.success(f"Gauge pressure = {p:.2f} kPa")
                 save_record(category, f"ρ={rho} kg/m³, h={d} m", f"P={p:.2f} kPa")
+
+        elif category == "Unit Converter":
+            kind = st.selectbox("Measurement type", list(UNIT_TABLES.keys()))
+            table = UNIT_TABLES[kind]
+            units = list(table.keys())
+            val = st.number_input("Value", value=1.0)
+            col1, col2 = st.columns(2)
+            from_u = col1.selectbox("From", units, index=0)
+            to_u = col2.selectbox("To", units, index=min(1, len(units) - 1))
+            if st.button("Convert"):
+                out = convert_unit(val, from_u, to_u, table)
+                text = f"{val} {from_u} = {out:.6g} {to_u}"
+                st.success(text)
+                save_record(f"Unit Converter ({kind})", f"{val} {from_u} → {to_u}", text)
 
         else:
             t = st.number_input("Temperature value", value=25.0)
