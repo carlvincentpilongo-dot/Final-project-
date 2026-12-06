@@ -94,6 +94,24 @@ def history_df():
 # ---------- Layout (UI/UX Lead) ----------
 st.title("🛠️ CalTech")
 st.caption("Engineering Formula & Unit Converter | BES 212")
+with st.sidebar:
+    st.title("🛠️ CalTech")
+    st.caption("Engineering Formula & Unit Converter")
+    st.divider()
+    st.subheader("How to use")
+    st.markdown(
+        """
+1. Open the **Calculator** tab.
+2. Choose a calculation from the dropdown.
+3. Enter your values and press **Calculate** or **Convert**.
+4. See all past results in **History**.
+5. Download your records as a **CSV** file.
+6. Check the **Dashboard** for summary charts.
+        """
+    )
+    st.divider()
+    st.metric("Calculations done", len(st.session_state.history))
+    st.caption("BES 212 – Computer Fundamentals and Programming")
 
 tab_dash, tab_calc, tab_hist, tab_team = st.tabs(
     ["📊 Dashboard", "🧮 Calculator", "📜 History", "👥 About Team"]
